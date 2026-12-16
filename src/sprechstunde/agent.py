@@ -170,7 +170,7 @@ class Agent:
     def ask(self, question: str) -> Result:
         result = self._episode(self.backend, question)
         if not self.verify or result.verified:
-            return result
+            return self._nothing_said_is_nothing_known(result)
         if self.escalate_to is not None:
             second = self._episode(self.escalate_to, question)
             second.primary_reminders = len(result.reminders)
@@ -178,8 +178,21 @@ class Agent:
             second.reminders = result.reminders + second.reminders
             second.escalated = True
             if second.verified:
-                return second
+                return self._nothing_said_is_nothing_known(second)
             result = second
+        result.say, result.claims, result.fallback = FALLBACK, [], True
+        return result
+
+    def _nothing_said_is_nothing_known(self, result: Result) -> Result:
+        """A verified answer without a date or amount passed the checks only because it says
+        nothing they can check. Asked when the dog tax is due, a model whose invented dates
+        were rejected twice finally answered "Die Hundesteuer muss bezahlt werden." That
+        sounds as if a letter said so. Without a value or a reminder, say plainly that the
+        letters don't confirm an answer."""
+        if not self.verify or result.reminders:
+            return result
+        if find_dates(result.say) or find_amounts(result.say):
+            return result
         result.say, result.claims, result.fallback = FALLBACK, [], True
         return result
 

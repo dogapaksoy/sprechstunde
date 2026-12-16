@@ -50,7 +50,7 @@ def main() -> None:
             "escalated": r.escalated, "fallback": r.fallback, "problems": r.problems,
             "spoken": spoken.text, "readback": spoken.transcript, "readback_ok": spoken.ok,
         })  # fmt: skip
-        print(f"{name}: heard {heard!r} -> {r.say!r} (verified={r.verified}, fallback={r.fallback})")
+        print(f"{name}: heard {heard!r} -> {r.say!r} (fallback={r.fallback})")
     out = ROOT / "docs/demo_turns.json"
     out.write_text(json.dumps(turns, ensure_ascii=False, indent=1), encoding="utf-8")
     print(out)

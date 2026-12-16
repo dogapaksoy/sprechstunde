@@ -87,7 +87,7 @@ def test_number_in_speech_without_claim_is_blocked(mailbox):
         [answer("Bis zum 27.03.2026."), answer("Das steht nicht in Ihren Briefen.")]
     )
     r = Agent(llm, mailbox).ask("Bis wann?")
-    assert r.verified and r.say == "Das steht nicht in Ihren Briefen."
+    assert r.verified and r.say == FALLBACK  # value-free answers are the standard sentence
 
 
 def test_reminder_needs_grounded_date_and_confirmation(mailbox):
@@ -190,7 +190,7 @@ def test_grounded_value_from_a_letter_about_something_else_is_rejected(mailbox):
         answer("Dazu habe ich keinen Brief."),
     ])  # fmt: skip
     r = Agent(llm, mailbox, relevance=about).ask("Bis wann muss ich die Hundesteuer bezahlen?")
-    assert r.verified and r.say == "Dazu habe ich keinen Brief."
+    assert r.verified and r.say == FALLBACK
     assert "letter jobcenter is not about Hundesteuer" in llm.calls[1][-1]["content"]
     assert seen[0].startswith("Jobcenter Karlsruhe") and "Kontoauszüge" in seen[0]
 
@@ -208,3 +208,9 @@ def test_reminder_from_an_off_topic_letter_is_rejected(mailbox):
         r.reminders == []
         and "REJECTED: letter jobcenter is not about Miete" in (llm.calls[1][-1]["content"])
     )
+
+
+def test_answer_without_any_value_becomes_the_fallback(mailbox):
+    llm = ScriptedBackend([answer("Die Hundesteuer muss bezahlt werden.")])
+    r = Agent(llm, mailbox).ask("Bis wann muss ich die Hundesteuer bezahlen?")
+    assert r.say == FALLBACK and r.fallback
