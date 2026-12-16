@@ -1,19 +1,34 @@
 # sprechstunde
 
-**A local assistant for official German letters that only says what it can prove.**
+**A local voice assistant for official German letters that only says what it can
+prove.** Ask it out loud when the Jobcenter wants your bank statements or how much the
+Krankenkasse wants; every date and amount it says is checked against the letter first,
+and if the check fails it says so instead of guessing. Fully offline on a laptop CPU.
 
-People who are new to Germany get letters from the Finanzamt, the Krankenkasse, the
-Ausländerbehörde, the Jobcenter, the Beitragsservice. Missing a deadline in one of them is
-expensive. `sprechstunde` answers questions about these letters ("Bis wann muss ich die
-Kontoauszüge einreichen?") and sets reminders. Every date and amount it says is checked
-against the letter first, and if the check fails it says so instead of guessing.
+![Two recorded voice turns: a question the letters answer is spoken with its verified date and fee; for a question about the dog tax, which no letter mentions, two invented dates are rejected, the model escalates, and the assistant says it cannot confirm an answer](docs/demo.png)
 
-It runs fully offline on a laptop CPU with small open models (Qwen3 1.7B, escalating to
-Qwen3 4B), because these letters should not leave the user's machine.
+Two real turns on the [example letters](examples/letters), recorded with
+[`docs/demo_turn.py`](docs/demo_turn.py). Listen:
+[question](docs/audio/termin-question.wav) → [answer](docs/audio/termin-answer.wav),
+[question](docs/audio/hundesteuer-question.wav) → [answer](docs/audio/hundesteuer-answer.wav).
 
-The answer is **spoken** (Whisper in, Piper out, both local). In a voice interface the
-user cannot see a source link or skim the letter. What is said is all they get, so a
-confident wrong date is the worst possible failure.
+| 60 tasks, 12 mailboxes with OCR noise | answers wrong | unanswerable questions answered anyway |
+|---|---|---|
+| Qwen3-4B, no checks | 14% | 58% |
+| **sprechstunde: Qwen3-1.7B + checks + escalation to 4B** | **3%** | **0%** |
+
+- **Agent:** a 1.7B model (llama.cpp, grammar-constrained JSON actions) searches and reads
+  the letters and cites sentence ids; failing answers escalate to a 4B model.
+- **Checks before anything is said:** every spoken date and amount must be in the cited
+  sentence ([belegt](https://github.com/dogapaksoy/belegt)), the cited letter must be about
+  the question's topic (multilingual NLI), and an answer that states no verified value is
+  replaced by "Das kann ich in Ihren Briefen leider nicht sicher bestätigen."
+- **Voice:** Whisper in, Piper out, and a readback check: the answer audio is transcribed
+  again and must contain the verified values (68% → 99% heard correctly). Spoken
+  questions score the same as typed ones on all 60 tasks.
+
+The letters stay on the user's machine. In a voice interface the user cannot see a source
+or skim the letter, so a confident wrong date is the worst possible failure.
 
 ## Results
 

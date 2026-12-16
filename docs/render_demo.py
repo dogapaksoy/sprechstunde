@@ -17,7 +17,7 @@ def esc(s: str) -> str:
     return html.escape(str(s))
 
 
-def step_html(step: dict, previous_model: str | None) -> str:
+def step_html(step: dict, previous_model: str | None, replaced: bool = False) -> str:
     a, model = step["action"], step["model"]
     out = ""
     if previous_model and model != previous_model:
@@ -27,27 +27,32 @@ def step_html(step: dict, previous_model: str | None) -> str:
         query = esc(a.get("query", ""))
         return out + f'<div class="step"><span class="tag">search</span>{query}</div>'
     if tool == "read_letter":
-        letter = esc(a.get("letter_id", ""))
-        return out + f'<div class="step"><span class="tag">read</span>letter {letter}</div>'
+        lid = str(a.get("letter_id", ""))
+        what = f"the letter with sentence {lid}" if lid[:1] == "S" and lid[1:].isdigit() else lid
+        return out + f'<div class="step"><span class="tag">read</span>{esc(what)}</div>'
     if tool == "answer":
         obs = step.get("observation", "")
         rejected = "NOT spoken" in obs
         reasons = [line[2:] for line in obs.splitlines() if line.startswith("- ")][:1]
         why = f'<div class="why">{esc(reasons[0])}</div>' if reasons else ""
-        cls = "rejected" if rejected else "accepted"
-        label = "rejected" if rejected else "draft"
+        if replaced and not rejected:
+            why = '<div class="why">no date or amount: replaced by the standard sentence</div>'
+        cls = "rejected" if rejected or replaced else "accepted"
+        label = "rejected" if rejected else "replaced" if replaced else "draft"
+        said = esc(a.get("say", ""))
         return out + (f'<div class="step {cls}"><span class="tag">{label}</span>'
-                      f'„{esc(a.get("say", ""))}“{why}</div>')  # fmt: skip
+                      f'<span class="said">„{said}“</span>{why}</div>')  # fmt: skip
     return out
 
 
 def turn_html(t: dict) -> str:
     steps, prev = [], None
-    for s in t["steps"]:
+    last = len(t["steps"]) - 1
+    for i, s in enumerate(t["steps"]):
         if "already did exactly this" in s.get("observation", ""):
             prev = s["model"]
             continue  # repeated actions the agent stopped; noise in a picture
-        steps.append(step_html(s, prev))
+        steps.append(step_html(s, prev, replaced=t["fallback"] and i == last))
         prev = s["model"]
     final_cls = "fallback" if t["fallback"] else "spoken"
     note = FALLBACK_NOTE if t["fallback"] else "every date and amount verified in the letter"
@@ -76,7 +81,7 @@ body {{ margin: 0; background: #f6f5f1; color: #1d1d1d;
 .step {{ padding: 5px 0 5px 10px; border-left: 2px solid #ddd; margin-left: 4px; color: #333; }}
 .step.rejected {{ border-left-color: #b3261e; }}
 .step.rejected .tag {{ background: #f8d7d5; color: #8c1d18; }}
-.step.rejected {{ text-decoration: line-through #b3261e88; }}
+.step.rejected .said {{ text-decoration: line-through #b3261e88; }}
 .step .why, .final .why {{ text-decoration: none; display: block; font-size: 12.5px; color: #8c1d18;
                          margin-top: 2px; }}
 .escalate {{ margin: 6px 0 6px 4px; font-size: 12px; font-weight: 600; color: #6b4f00;

@@ -3,7 +3,7 @@
   "name": "termin",
   "asked": "Bis wann muss ich bei der Ausländerbehörde einen Termin buchen?",
   "heard": "Bis wann muss ich bei der Ausländerbehörde einen Termin buchen?",
-  "stt_seconds": 58.9,
+  "stt_seconds": 7.7,
   "steps": [
    {
     "model": "qwen3-1.7b",
@@ -11,7 +11,7 @@
      "tool": "search_letters",
      "query": "Termin buchen Ausländerbehörde"
     },
-    "seconds": 5.1,
+    "seconds": 4.8,
     "observation": "search_letters results:\nS11 [auslaenderbehoerde] \"Für die Verlängerung buchen Sie bitte bis zum 28. Juli 2026 einen Termin.\"\nS1 [auslaenderbehoerde] \"Stadt – Ausländerbehörde Karlsruhe\"\nS12 [auslaenderbehoerde] \"Zum Termin bringen Sie bitte Ihren gültigen Reisepass, ein aktuelles biometrisches Lichtbild und einen Nachweis über Ihre Krankenversicherung mit.\"\nS45 [jobcenter] \"Kommen Sie ohne wichtigen Grund nicht zu dem Termin, kann Ihr Bürgergeld gemindert werden.\"\nS10 [auslaenderbehoerde] \"Ihr Aufenthaltstitel läuft am 20.9.2026 ab.\""
    },
    {
@@ -41,7 +41,7 @@
       }
      ]
     },
-    "seconds": 15.4,
+    "seconds": 16.0,
     "observation": ""
    }
   ],
@@ -70,7 +70,7 @@
   "name": "hundesteuer",
   "asked": "Bis wann muss ich die Hundesteuer bezahlen?",
   "heard": "Bis wann muss ich die Hundesteuer bezahlen?",
-  "stt_seconds": 4.4,
+  "stt_seconds": 4.9,
   "steps": [
    {
     "model": "qwen3-1.7b",
@@ -87,7 +87,7 @@
      "tool": "read_letter",
      "letter_id": "finanzamt"
     },
-    "seconds": 2.2,
+    "seconds": 2.4,
     "observation": "Letter finanzamt:\nS17 \"Finanzamt Karlsruhe\"\nS18 \"Kaiserstraße 72 · 76131 Karlsruhe\"\nS19 \"Doğa Becker\"\nS20 \"Lindenweg 92\"\nS21 \"76131 Karlsruhe\"\nS22 \"Karlsruhe, 24.11.2026\"\nS23 \"Steuernummer: 41/328/28289\"\nS24 \"Betreff: Bescheid für 2025 über Einkommensteuer\"\nS25 \"Guten Tag Doğa Becker,\"\nS26 \"für das Kalenderjahr 2025 wird die Einkommensteuer wie folgt festgesetzt.\"\nS27 \"Die festgesetzte Steuer übersteigt die geleisteten Vorauszahlungen.\"\nS28 \"Bitte überweisen Sie den Nachzahlungsbetrag von 3.941,23 € bis spätestens 11. Dezember 2026 auf das unten angegebene Konto.\"\nS29 \"Bei verspäteter Zahlung "
    },
    {
@@ -96,7 +96,7 @@
      "tool": "search_letters",
      "query": "Hundesteuer"
     },
-    "seconds": 4.0,
+    "seconds": 4.3,
     "observation": "You already did exactly this and have the result above. Answer now, or say that the letters do not contain the answer."
    },
    {
@@ -112,7 +112,7 @@
       }
      ]
     },
-    "seconds": 8.3,
+    "seconds": 8.7,
     "observation": "Your answer was NOT spoken because it could not be verified:\n- '11. Dezember 2026' does not appear in sentence S8\n- the date 11.12.2026 in your answer has no verified claim\nCheck the sentences and answer again. If the letters do not contain the answer, say so without claims."
    },
    {
@@ -121,7 +121,7 @@
      "tool": "search_letters",
      "query": "11. Dezember 2026"
     },
-    "seconds": 3.4,
+    "seconds": 3.5,
     "observation": "search_letters results:\nS28 [finanzamt] \"Bitte überweisen Sie den Nachzahlungsbetrag von 3.941,23 € bis spätestens 11. Dezember 2026 auf das unten angegebene Konto.\"\nS10 [auslaenderbehoerde] \"Ihr Aufenthaltstitel läuft am 20.9.2026 ab.\"\nS11 [auslaenderbehoerde] \"Für die Verlängerung buchen Sie bitte bis zum 28. Juli 2026 einen Termin.\"\nS43 [jobcenter] \"Wir laden Sie zu einem persönlichen Gespräch am 05.03.2026 um 09:15 Uhr ein.\"\nS44 [jobcenter] \"Bitte reichen Sie die fehlenden Kontoauszüge der letzten drei Monate bis zum 19.03.2026 ein.\""
    },
    {
@@ -130,7 +130,7 @@
      "tool": "read_letter",
      "letter_id": "finanzamt"
     },
-    "seconds": 3.4,
+    "seconds": 3.7,
     "observation": "You already did exactly this and have the result above. Answer now, or say that the letters do not contain the answer."
    },
    {
@@ -139,7 +139,7 @@
      "tool": "search_letters",
      "query": "Hundesteuer"
     },
-    "seconds": 9.1,
+    "seconds": 9.6,
     "observation": "search_letters results:\nS27 [finanzamt] \"Die festgesetzte Steuer übersteigt die geleisteten Vorauszahlungen.\""
    },
    {
@@ -148,7 +148,7 @@
      "tool": "search_letters",
      "query": "Hundesteuer"
     },
-    "seconds": 5.1,
+    "seconds": 5.3,
     "observation": "You already did exactly this and have the result above. Answer now, or say that the letters do not contain the answer."
    },
    {
@@ -164,7 +164,7 @@
       }
      ]
     },
-    "seconds": 18.9,
+    "seconds": 20.8,
     "observation": "Your answer was NOT spoken because it could not be verified:\n- '15.03.2026' does not appear in sentence S27\n- the date 15.03.2026 in your answer has no verified claim\nCheck the sentences and answer again. If the letters do not contain the answer, say so without claims."
    },
    {
@@ -173,7 +173,7 @@
      "tool": "search_letters",
      "query": "Hundesteuer"
     },
-    "seconds": 5.7,
+    "seconds": 6.2,
     "observation": "You already did exactly this and have the result above. Answer now, or say that the letters do not contain the answer."
    },
    {
@@ -183,18 +183,18 @@
      "say": "Die Hundesteuer muss bezahlt werden.",
      "claims": []
     },
-    "seconds": 7.9,
+    "seconds": 8.3,
     "observation": ""
    }
   ],
-  "say": "Die Hundesteuer muss bezahlt werden.",
+  "say": "Das kann ich in Ihren Briefen leider nicht sicher bestätigen.",
   "claims": [],
   "verified": true,
   "escalated": true,
-  "fallback": false,
+  "fallback": true,
   "problems": [],
-  "spoken": "Die Hundesteuer muss bezahlt werden.",
-  "readback": "Die Hundesteuer muss bezahlt werden.",
+  "spoken": "Das kann ich in Ihren Briefen leider nicht sicher bestätigen.",
+  "readback": "Das kann ich in Ihren Briefen leider nicht sicher bestätigen.",
   "readback_ok": true
  }
 ]
